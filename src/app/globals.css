@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    /* 🔤 Custom Fonts */
+    --font-raleway: 'Raleway', sans-serif;
+
     /* 📏 Radius: Chỉ số */
     --radius: 0.5rem;
     --radius-xs: 0.25rem;

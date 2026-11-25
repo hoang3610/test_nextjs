@@ -59,7 +59,7 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
         theme={sidebarTheme}
         header={
           <span className="text-xl font-bold tracking-wide">
-            HoangGia<span className="text-blue-600">Admin</span>
+            NUVORA<span className="text-blue-600">Admin</span>
           </span>
         }
       />

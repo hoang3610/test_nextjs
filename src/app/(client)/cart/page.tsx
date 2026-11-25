@@ -39,59 +39,70 @@ const CartPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Danh sách sản phẩm (Bên trái) */}
         <div className="lg:col-span-2 space-y-4">
-          {cartItems.map((item) => (
-            <div key={item.id} className="flex items-center bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700">
+          {cartItems.map((item) => {
+            // Key duy nhất: kết hợp id + sku_id để phân biệt các biến thể khác nhau
+            const cartKey = item.sku_id ? `${item.id}-${item.sku_id}` : String(item.id);
 
-              {/* Hình ảnh sản phẩm */}
-              <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200 dark:border-gray-600 mr-6">
-                <Image
-                  src={item.imageUrl}
-                  alt={item.name}
-                  fill
-                  className="object-cover"
-                  sizes="96px"
-                />
+            return (
+              <div key={cartKey} className="flex items-center bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700">
+
+                {/* Hình ảnh sản phẩm */}
+                <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200 dark:border-gray-600 mr-6">
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.name}
+                    fill
+                    className="object-cover"
+                    sizes="96px"
+                  />
+                </div>
+
+                {/* Thông tin & Giá */}
+                <div className="flex-grow">
+                  <h3 className="font-bold text-lg text-gray-800 dark:text-gray-100 line-clamp-2">
+                    {item.name}
+                  </h3>
+                  {/* Hiển thị tên biến thể nếu có */}
+                  {item.sku && (
+                    <p className="text-gray-400 dark:text-gray-500 text-xs mt-0.5">
+                      Phân loại: {item.sku}
+                    </p>
+                  )}
+                  <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
+                    Đơn giá: {formatCurrency(item.price)}
+                  </p>
+                </div>
+
+                {/* Bộ điều khiển số lượng & Xóa */}
+                <div className="flex flex-col sm:flex-row items-end sm:items-center gap-4">
+                  <input
+                    type="number"
+                    value={item.quantity}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value, 10);
+                      if (val > 0) updateQuantity(item.id, val, item.sku_id);
+                    }}
+                    className="w-16 text-center border rounded-md py-1 dark:bg-gray-700 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 outline-none"
+                    min="1"
+                  />
+
+                  <p className="font-semibold w-28 text-right text-blue-600 dark:text-blue-400">
+                    {formatCurrency(item.price * item.quantity)}
+                  </p>
+
+                  <button
+                    onClick={() => removeFromCart(item.id, item.sku_id)}
+                    className="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                    title="Xóa sản phẩm"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-
-              {/* Thông tin & Giá */}
-              <div className="flex-grow">
-                <h3 className="font-bold text-lg text-gray-800 dark:text-gray-100 line-clamp-2">
-                  {item.name}
-                </h3>
-                <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
-                  Đơn giá: {formatCurrency(item.price)}
-                </p>
-              </div>
-
-              {/* Bộ điều khiển số lượng & Xóa */}
-              <div className="flex flex-col sm:flex-row items-end sm:items-center gap-4">
-                <input
-                  type="number"
-                  value={item.quantity}
-                  onChange={(e) => {
-                    const val = parseInt(e.target.value, 10);
-                    if (val > 0) updateQuantity(item.id, val);
-                  }}
-                  className="w-16 text-center border rounded-md py-1 dark:bg-gray-700 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 outline-none"
-                  min="1"
-                />
-
-                <p className="font-semibold w-28 text-right text-blue-600 dark:text-blue-400">
-                  {formatCurrency(item.price * item.quantity)}
-                </p>
-
-                <button
-                  onClick={() => removeFromCart(item.id)}
-                  className="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                  title="Xóa sản phẩm"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Tóm tắt đơn hàng (Bên phải) */}

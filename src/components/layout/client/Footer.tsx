@@ -8,9 +8,9 @@ const Footer: React.FC = () => {
         
         {/* Cột 1: Thông tin chung */}
         <div>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-4">KeoHoangGia</h3>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-4">NUVORA</h3>
           <p className="text-sm">
-            Chuyên cung cấp các sản phẩm thời trang, công nghệ chất lượng cao hàng đầu Việt Nam.
+            Innovating Nutrition, Nurturing Nature.
           </p>
         </div>
 
@@ -63,13 +63,13 @@ const Footer: React.FC = () => {
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Liên hệ</h3>
           <p className="text-sm">📍 123 Đường ABC, Quận 1, TP.HCM</p>
           <p className="text-sm">📞 0909 123 456</p>
-          <p className="text-sm">✉️ support@KeoHoangGia.com</p>
+          <p className="text-sm">✉️ support@NUVORA.com</p>
         </div>
       </div>
 
       <div className="border-t border-gray-200 dark:border-gray-700 mt-8 py-4">
         <p className="text-center text-sm text-gray-500 dark:text-gray-400">
-          &copy; {new Date().getFullYear()} KeoHoangGia. All rights reserved.
+          &copy; {new Date().getFullYear()} NUVORA. All rights reserved.
         </p>
       </div>
     </footer>

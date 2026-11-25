@@ -6,8 +6,8 @@ import { Product, CartItem } from '@/types'; // Import từ file types chung
 interface CartContextType {
   cartItems: CartItem[];
   addToCart: (product: Product, quantity?: number) => void;
-  removeFromCart: (productId: string | number) => void;
-  updateQuantity: (productId: string | number, quantity: number) => void;
+  removeFromCart: (productId: string | number, skuId?: string | number) => void;
+  updateQuantity: (productId: string | number, quantity: number, skuId?: string | number) => void;
   clearCart: () => void; // Thêm hàm xóa sạch giỏ khi thanh toán xong
   cartCount: number;
   cartTotal: number;
@@ -40,28 +40,59 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, [cartItems, isInitialized]);
 
   const addToCart = (product: Product, quantity: number = 1) => {
-    setCartItems(prevItems => {
-      const existingItem = prevItems.find(item => item.id === product.id);
-      if (existingItem) {
-        return prevItems.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
-        );
+  setCartItems(prevItems => {
+    console.log(prevItems);
+    const existingItem = prevItems.find(item => {
+      if (item.id !== product.id) return false;
+
+      // Có SKU: so sánh ID SKU
+      if (product.sku_id) {
+        return item.sku_id === product.sku_id;
       }
-      return [...prevItems, { ...product, quantity: quantity }];
+
+      // Không có SKU: so sánh sản phẩm không có SKU
+      return !item.sku_id;
     });
+
+    if (existingItem) {
+      return prevItems.map(item =>
+        item.id === product.id &&
+        item.sku_id === product.sku_id
+          ? { ...item, quantity: item.quantity + quantity }
+          : item
+      );
+    }
+
+    return [...prevItems, { ...product, quantity }];
+  });
+};
+
+  // Helper: kiểm tra một item có match với productId + skuId không
+  const isSameCartItem = (
+    item: CartItem,
+    productId: string | number,
+    skuId?: string | number
+  ): boolean => {
+    if (item.id !== productId) return false;
+    // Có truyền skuId: so sánh chính xác theo SKU
+    if (skuId !== undefined) return item.sku_id === skuId;
+    // Không truyền skuId: chỉ match item không có SKU
+    return !item.sku_id;
   };
 
-  const removeFromCart = (productId: string | number) => {
-    setCartItems(prevItems => prevItems.filter(item => item.id !== productId));
+  const removeFromCart = (productId: string | number, skuId?: string | number) => {
+    setCartItems(prevItems =>
+      prevItems.filter(item => !isSameCartItem(item, productId, skuId))
+    );
   };
 
-  const updateQuantity = (productId: string | number, quantity: number) => {
+  const updateQuantity = (productId: string | number, quantity: number, skuId?: string | number) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(productId, skuId);
     } else {
       setCartItems(prevItems =>
         prevItems.map(item =>
-          item.id === productId ? { ...item, quantity } : item
+          isSameCartItem(item, productId, skuId) ? { ...item, quantity } : item
         )
       );
     }

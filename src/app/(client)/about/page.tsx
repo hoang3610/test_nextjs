@@ -4,29 +4,47 @@ import { Metadata } from 'next';
 
 // 2. Thêm Metadata cho SEO (Thay thế thẻ <Helmet> bên React thường)
 export const metadata: Metadata = {
-  title: 'Về Chúng Tôi | KeoHoangGia Shop',
-  description: 'Câu chuyện hình thành và đội ngũ phát triển của KeoHoangGia Shop.',
+  title: 'Về Chúng Tôi | NUVORA',
+  description: 'Câu chuyện hình thành và đội ngũ phát triển của NUVORA.',
 };
 
 // --- Mock Data (Giữ nguyên) ---
 const teamMembers = [
   {
-    name: 'Hoàng Văn',
-    role: 'Founder & CEO',
-    imageUrl: 'https://picsum.photos/id/1005/400/400',
-    bio: 'Với niềm đam mê thời trang và công nghệ, Hoàng đã sáng lập KeoHoangGia...',
+    name: 'Nguyễn Tiến Thịnh',
+    role: 'Giáo Viên Hướng Dẫn',
+    imageUrl: 'https://res.cloudinary.com/dbetucswi/image/upload/v1795625338/photo_2026-11-25_23-48-08.jpg',
+    bio: '38 tuổi. Người hướng dẫn, đồng hành và hỗ trợ các thành viên trong quá trình học tập và phát triển.',
   },
   {
-    name: 'Nguyễn Thị B',
-    role: 'Trưởng phòng Marketing',
+    name: 'Nguyễn Vũ Thuỳ Linh',
+    role: 'Trưởng nhóm',
     imageUrl: 'https://picsum.photos/id/1011/400/400',
-    bio: 'Chuyên gia xây dựng thương hiệu và kết nối với khách hàng...',
+    bio: '17 tuổi. Phụ trách điều phối hoạt động, kết nối và dẫn dắt các thành viên trong nhóm.',
   },
   {
-    name: 'Trần Văn C',
-    role: 'Trưởng phòng Sản phẩm',
-    imageUrl: 'https://picsum.photos/id/1025/400/400',
-    bio: 'Luôn tìm kiếm và phát triển những sản phẩm độc đáo...',
+    name: 'Phạm Phú Gia',
+    role: 'Thành viên',
+    imageUrl: 'https://res.cloudinary.com/dbetucswi/image/upload/v1795625338/photo_2026-11-25_23-48-10.jpg',
+    bio: '17 tuổi. Thành viên của nhóm, cùng tham gia các hoạt động và đóng góp vào sự phát triển chung.',
+  },
+  {
+    name: 'Nguyễn Minh Hằng',
+    role: 'Thành viên',
+    imageUrl: 'https://res.cloudinary.com/dbetucswi/image/upload/v1795625339/photo_2026-11-25_23-48-13.jpg',
+    bio: '17 tuổi. Thành viên của nhóm, cùng tham gia các hoạt động và đóng góp vào sự phát triển chung.',
+  },
+  {
+    name: 'Mai Hồng Ân',
+    role: 'Thành viên',
+    imageUrl: 'https://res.cloudinary.com/dbetucswi/image/upload/v1795625338/photo_2026-11-25_23-48-11.jpg',
+    bio: '17 tuổi. Thành viên của nhóm, cùng tham gia các hoạt động và đóng góp vào sự phát triển chung.',
+  },
+  {
+    name: 'Trương Nguyễn Như Phúc',
+    role: 'Thành viên',
+    imageUrl: 'https://res.cloudinary.com/dbetucswi/image/upload/v1795625338/photo_2026-11-25_23-48-14.jpg',
+    bio: '17 tuổi. Thành viên của nhóm, cùng tham gia các hoạt động và đóng góp vào sự phát triển chung.',
   },
 ];
 
@@ -40,7 +58,7 @@ const AboutPage = () => {
           Về Chúng Tôi
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-500 dark:text-gray-400">
-          Hành trình tạo nên phong cách và chất lượng tại KeoHoangGia Shop.
+          Hành trình tạo nên phong cách và chất lượng tại NUVORA.
         </p>
       </div>
 
@@ -49,7 +67,7 @@ const AboutPage = () => {
         <div className="order-2 md:order-1">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Câu chuyện của chúng tôi</h2>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-            KeoHoangGia Shop được thành lập từ năm 2020 với một mục tiêu đơn giản...
+            NUVORA được thành lập từ năm 2026 với một mục tiêu đơn giản...
           </p>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
             Từ những ngày đầu tiên, chúng tôi đã không ngừng nỗ lực...
@@ -58,7 +76,7 @@ const AboutPage = () => {
         <div className="order-1 md:order-2 relative h-64 md:h-96 w-full">
           {/* Thay img bằng Image */}
           <Image 
-            src="https://picsum.photos/id/145/800/600" 
+            src="https://res.cloudinary.com/dbetucswi/image/upload/v1795625338/photo_2026-11-25_23-48-04.jpg" 
             alt="Our Story" 
             fill // Tự động fill đầy thẻ cha (cần thẻ cha có relative)
             className="rounded-lg shadow-xl object-cover"
@@ -71,7 +89,7 @@ const AboutPage = () => {
       <div className="mb-20">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Gặp gỡ đội ngũ</h2>
-          <p className="mt-2 text-gray-500 dark:text-gray-400">Những con người làm nên thành công của KeoHoangGia.</p>
+          <p className="mt-2 text-gray-500 dark:text-gray-400">Những con người làm nên thành công của NUVORA.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {teamMembers.map((member) => (

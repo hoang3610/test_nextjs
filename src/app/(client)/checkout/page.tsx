@@ -326,7 +326,7 @@ const CheckoutPage: React.FC = () => {
 
                             <div className="space-y-4 mb-6 max-h-[300px] overflow-auto custom-scroll pr-1">
                                 {cartItems.map((item) => (
-                                    <div key={item.id} className="flex gap-4">
+                                    <div key={item.sku_id ? `${item.id}-${item.sku_id}` : String(item.id)} className="flex gap-4">
                                         <div className="relative w-16 h-16 rounded-md overflow-hidden border border-gray-200 flex-shrink-0">
                                             <Image
                                                 src={item.imageUrl}

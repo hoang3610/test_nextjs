@@ -85,7 +85,7 @@ const ProductTabs: React.FC<ProductTabsProps> = ({ description }) => {
              {renderContent()}
           </div>
           
-          {!isExpanded && activeTab === 'desc' && description && description.length > 500 && (
+          {!isExpanded && activeTab === 'desc' && description && description.length < 500 && (
              <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white dark:from-gray-800 to-transparent flex items-end justify-center pb-4">
              </div>
           )}

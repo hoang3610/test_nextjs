@@ -165,6 +165,7 @@ const ProductDetailPage: React.FC<ProductDetailProps> = ({ product }) => {
             price: skuToAdd.price,
             imageUrl: mainImage,
             slug: product.slug,
+            sku_id: skuToAdd._id,
         }, quantity);
         showToast({ message: "Đã thêm vào giỏ hàng!", type: "success" });
     };

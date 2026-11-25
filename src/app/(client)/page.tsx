@@ -12,8 +12,8 @@ import { unstable_noStore as noStore } from 'next/cache';
 
 // 1. Cấu hình SEO cho trang chủ
 export const metadata: Metadata = {
-  title: 'HoangGia Shop | Phong cách của bạn',
-  description: 'Chuyên cung cấp quần áo, phụ kiện thời trang chính hãng.',
+  title: 'NUVORA | Phong cách của bạn',
+  description: 'Innovating Nutrition, Nurturing Nature.',
 };
 
 // 2. Fetch data from API
@@ -61,18 +61,29 @@ async function getNewProducts(days: number = 7, limit: number = 4) {
       .populate('category_id', 'name slug')
       .lean();
 
-    return JSON.parse(JSON.stringify(products)).map((item: any) => ({
-      id: item._id,
-      name: item.name,
-      slug: item.slug,
-      price: item.skus?.[0]?.price || 0,
-      originalPrice: item.skus?.[0]?.original_price || undefined,
-      imageUrl: item.thumbnail_url || item.image_urls?.[0] || '',
-      isNew: true,
-      isFeatured: false,
-      isFlashSale: false,
-      regularPrice: item.skus?.[0]?.regular_price || 0,
-    }));
+    return JSON.parse(JSON.stringify(products)).map((item: any) => {
+      const skus = item.skus || [];
+      // SKU giá lớn nhất (fallback về skus[0] nếu chỉ có 1)
+      const maxSku = skus.length > 0
+        ? skus.reduce((prev: any, curr: any) => curr.price > prev.price ? curr : prev)
+        : null;
+
+      return {
+        id: item._id,
+        name: item.name,
+        slug: item.slug,
+        price: maxSku?.price || 0,
+        originalPrice: maxSku?.original_price || undefined,
+        regularPrice: maxSku?.regular_price || 0,
+        imageUrl: maxSku?.image_url || item.thumbnail_url || item.image_urls?.[0] || '',
+        isNew: true,
+        isFeatured: false,
+        isFlashSale: false,
+        // Thông tin SKU để addToCart dùng
+        sku_id: maxSku?._id || undefined,
+        sku: maxSku?.sku || undefined,
+      };
+    });
   } catch (error) {
     console.error('Error fetching new products:', error);
     return [];
@@ -94,18 +105,27 @@ async function getFeaturedProducts(limit: number = 4) {
       .populate('category_id', 'name slug')
       .lean();
 
-    return JSON.parse(JSON.stringify(products)).map((item: any) => ({
-      id: item._id,
-      name: item.name,
-      slug: item.slug,
-      price: item.skus?.[0]?.price || 0,
-      originalPrice: item.skus?.[0]?.original_price || undefined,
-      imageUrl: item.thumbnail_url || item.image_urls?.[0] || '',
-      isNew: false,
-      isFeatured: true,
-      isFlashSale: false,
-      regularPrice: item.skus?.[0]?.regular_price || 0,
-    }));
+    return JSON.parse(JSON.stringify(products)).map((item: any) => {
+      const skus = item.skus || [];
+      const maxSku = skus.length > 0
+        ? skus.reduce((prev: any, curr: any) => curr.price > prev.price ? curr : prev)
+        : null;
+
+      return {
+        id: item._id,
+        name: item.name,
+        slug: item.slug,
+        price: maxSku?.price || 0,
+        originalPrice: maxSku?.original_price || undefined,
+        regularPrice: maxSku?.regular_price || 0,
+        imageUrl: maxSku?.image_url || item.thumbnail_url || item.image_urls?.[0] || '',
+        isNew: false,
+        isFeatured: true,
+        isFlashSale: false,
+        sku_id: maxSku?._id || undefined,
+        sku: maxSku?.sku || undefined,
+      };
+    });
   } catch (error) {
     console.error('Error fetching featured products:', error);
     return [];
@@ -138,18 +158,27 @@ async function getFlashSaleProducts(limit: number = 4) {
       .populate('category_id', 'name slug')
       .lean();
 
-    return JSON.parse(JSON.stringify(products)).map((item: any) => ({
-      id: item._id,
-      name: item.name,
-      slug: item.slug,
-      price: item.skus?.[0]?.price || 0,
-      originalPrice: item.skus?.[0]?.original_price || undefined,
-      imageUrl: item.thumbnail_url || item.image_urls?.[0] || '',
-      isNew: false,
-      isFeatured: false,
-      isFlashSale: true,
-      regularPrice: item.skus?.[0]?.regular_price || 0,
-    }));
+    return JSON.parse(JSON.stringify(products)).map((item: any) => {
+      const skus = item.skus || [];
+      const maxSku = skus.length > 0
+        ? skus.reduce((prev: any, curr: any) => curr.price > prev.price ? curr : prev)
+        : null;
+
+      return {
+        id: item._id,
+        name: item.name,
+        slug: item.slug,
+        price: maxSku?.price || 0,
+        originalPrice: maxSku?.original_price || undefined,
+        regularPrice: maxSku?.regular_price || 0,
+        imageUrl: maxSku?.image_url || item.thumbnail_url || item.image_urls?.[0] || '',
+        isNew: false,
+        isFeatured: false,
+        isFlashSale: true,
+        sku_id: maxSku?._id || undefined,
+        sku: maxSku?.sku || undefined,
+      };
+    });
   } catch (error) {
     console.error('Error fetching flash sale products:', error);
     return [];
@@ -168,11 +197,14 @@ export default async function HomePage() {
 
       {/* Hero Banner */}
       <div className="bg-blue-900 text-center py-16 md:py-24 bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-950">
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-          HoangGia Shop
+        <h1
+          className="font-[var(--font-raleway)] font-light uppercase tracking-[10px] text-4xl md:text-6xl lg:text-7xl"
+          style={{ color: '#274A2A', letterSpacing: '10px' }}
+        >
+          NUVORA
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-500 dark:text-gray-400">
-          Phong cách của bạn, lựa chọn của chúng tôi.
+          Innovating Nutrition, Nurturing Nature.
         </p>
       </div>
 

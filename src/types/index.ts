@@ -10,6 +10,7 @@ export interface Product {
   isFlashSale?: boolean;
   originalPrice?: number;
   regularPrice?: number;
+  sku_id?: string | number;
 }
 
 export interface CartItem extends Product {
