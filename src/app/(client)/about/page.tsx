@@ -19,7 +19,7 @@ const teamMembers = [
   {
     name: 'Nguyễn Vũ Thuỳ Linh',
     role: 'Trưởng nhóm',
-    imageUrl: 'https://picsum.photos/id/1011/400/400',
+    imageUrl: 'https://res.cloudinary.com/dbetucswi/image/upload/v1795677152/1795676247374_5584411232053647375_5584411232053647375_73add0c07822e57ce543c542cf1090fd.jpg',
     bio: '17 tuổi. Phụ trách điều phối hoạt động, kết nối và dẫn dắt các thành viên trong nhóm.',
   },
   {

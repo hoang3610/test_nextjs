@@ -15,9 +15,9 @@ import { useCart } from '@/hooks/useCart';
 const PRODUCT_MENU = [
   {
     title: "Phân bón",
-    slug: "keo-cat-toc",
+    slug: "phan-bon-calcium-silicon",
     items: [
-      { name: "Phân A", slug: "phan-a" }
+      { name: "Phân Bón Calcium-Silicon", slug: "phan-bon-calcium-silicon" }
     ]
   },
 ];
