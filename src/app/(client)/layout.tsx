@@ -5,6 +5,7 @@ import React from 'react';
 // (Lưu ý: Dấu @ đại diện cho thư mục src/)
 import Header from '@/components/layout/client/Header'; 
 import Footer from '@/components/layout/client/Footer';
+import FloatingContact from '@/components/layout/client/FloatingContact';
 
 interface ClientLayoutProps {
   children: React.ReactNode;
@@ -27,6 +28,9 @@ export default function ClientLayout({ children }: ClientLayoutProps) {
 
       {/* Footer */}
       <Footer />
+
+      {/* Nút liên hệ nổi */}
+      <FloatingContact />
       
     </div>
   );

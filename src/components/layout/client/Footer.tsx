@@ -63,7 +63,7 @@ const Footer: React.FC = () => {
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Liên hệ</h3>
           <p className="text-sm">203/40 Đ. Đặng Thuỳ Trâm, Bình Lợi Trung, Hồ Chí Minh</p>
           <p className="text-sm">📞 0904243335</p>
-          <p className="text-sm">✉️ support@NUVORA.com</p>
+          <p className="text-sm">✉️ nuvorachephamphanboncasi@gmail.com</p>
         </div>
       </div>
 
